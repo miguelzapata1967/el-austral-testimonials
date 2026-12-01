@@ -1,0 +1,53 @@
+# keep-awake.yml - keeps the il_Decimus demo app from falling asleep
+# ---------------------------------------------------------------
+# Put this file in your GitHub repo at:
+#     .github/workflows/keep-awake.yml
+# GitHub then opens the app on its own every 6 hours, like a real visitor.
+
+name: Keep il_Decimus awake
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours (GitHub uses UTC time)
+  workflow_dispatch:          # adds a "Run workflow" button to test it by hand
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Get Python ready
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 2. Install an invisible (headless) Chrome browser
+      - name: Install browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      # 3. Open the app like a real person would
+      - name: Visit the app
+        env:
+          APP_URL: https://el-austral-demo.streamlit.app
+        run: |
+          python - <<'EOF'
+          import os
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ["APP_URL"]
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(url, timeout=120000)   # wait up to 2 minutes
+
+              # If the app already fell asleep, Streamlit shows a wake-up button
+              button = page.get_by_role("button", name="Yes, get this app back up!")
+              if button.count() > 0:
+                  button.click()
+                  print("App was asleep - clicked the wake-up button")
+
+              page.wait_for_timeout(60000)     # stay 1 minute so it counts as a visit
+              print("Visited:", url)
+              browser.close()
+          EOF
