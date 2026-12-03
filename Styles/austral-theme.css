@@ -302,7 +302,7 @@ body .music-player select { background: #161a3d; color: #fff; border-color: rgba
     .ea-why { grid-template-columns: 1fr; }
     .ea-why .ea-btn { justify-self: start; }
 }
-@media (max-width: 1060px) {
+@media (max-width: 1320px) {
     .ea-header { flex-wrap: wrap; min-height: 74px; gap: 12px; }
     .ea-menu-btn { display: block; }
     .ea-nav, .ea-tools { display: none; width: 100%; }
@@ -404,3 +404,10 @@ html[lang="es"] body .ea-header .ea-nav { gap: 22px; }
 .ea-ild-dl:hover { box-shadow: 0 0 20px rgba(92,196,255,.8); }
 .ea-ild-dl img { width: 38px; height: 38px; border-radius: 8px; }
 @media (max-width: 860px) { .ea-ild { grid-template-columns: 1fr; } }
+
+/* ---- Promotions menu item (Dec 2026): one more link, so the menu sits a little tighter on mid-size screens ---- */
+@media (min-width: 1321px) and (max-width: 1700px) {
+  body .ea-header { gap: 16px; }
+  body .ea-header .ea-nav { gap: 16px; }
+  body .ea-header .ea-nav > a, body .ea-header .ea-drop > button { font-size: 15px; }
+}
