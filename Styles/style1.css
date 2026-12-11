@@ -289,7 +289,7 @@ background-repeat: no-repeat;
 .about-photo {
     position: relative;
     min-height: 330px;
-    background-image: url("../Images/aconcagua1.jpg");
+    background-image: url("../Images/aconcagua2.jpg");
     background-size: cover;
     background-position: center;
 }
